@@ -1,0 +1,38 @@
+{
+  "app-id": "io.github.storcke64.checkers",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "51",
+  "sdk": "org.gnome.Sdk",
+  "command": "royal-checkers",
+  "finish-args": [
+    "--share=ipc",
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--socket=pulseaudio",
+    "--device=dri"
+  ],
+  "modules": [
+    {
+      "name": "royal-checkers",
+      "buildsystem": "simple",
+      "build-commands": [
+        "mkdir -p /app/bin",
+        "install -Dm644 index.html /app/share/royal-checkers/index.html",
+        "install -Dm755 royal_checkers.py /app/share/royal-checkers/royal_checkers.py",
+        "printf '#!/bin/sh\\nexec python3 /app/share/royal-checkers/royal_checkers.py \"$@\"\\n' > /app/bin/royal-checkers",
+        "chmod +x /app/bin/royal-checkers",
+        "install -Dm644 io.github.storcke64.checkers.desktop /app/share/applications/io.github.storcke64.checkers.desktop",
+        "install -Dm644 io.github.storcke64.checkers.metainfo.xml /app/share/metainfo/io.github.storcke64.checkers.metainfo.xml",
+        "install -Dm644 io.github.storcke64.checkers.png /app/share/icons/hicolor/512x512/apps/io.github.storcke64.checkers.png"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/storcke64/checkers.git",
+          "tag": "v1.0.0",
+          "commit": "c5fd7fb40e3788954fa95352e1cf9e2a08561150"
+        }
+      ]
+    }
+  ]
+}
